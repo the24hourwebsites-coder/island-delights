@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Island Delights">
+  <rect width="64" height="64" rx="12" fill="#12652E"/>
+  <path d="M0 8 L64 56 M0 56 L64 8" stroke="#F2B705" stroke-width="4" opacity="0.35"/>
+  <text x="32" y="42" font-family="Anton, Impact, sans-serif" font-size="30" fill="#F2B705" text-anchor="middle">ID</text>
+</svg>

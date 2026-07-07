@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Default meta — per-page values are set at runtime by src/lib/seo.js -->
+    <title>Island Delights Jamaican Cuisine — Niagara Falls</title>
+    <meta
+      name="description"
+      content="Authentic Jamaican food in Niagara Falls — jerk chicken, oxtail, curry goat and more, cooked by true Yaadies on Lundy's Lane. Order online or call to order."
+    />
+    <meta name="theme-color" content="#0E4429" />
+    <link rel="canonical" href="https://www.islanddelights.ca/" />
+
+    <!-- Open Graph / Twitter defaults -->
+    <meta property="og:type" content="restaurant" />
+    <meta property="og:site_name" content="Island Delights Jamaican Cuisine" />
+    <meta property="og:title" content="Island Delights Jamaican Cuisine — Niagara Falls" />
+    <meta
+      property="og:description"
+      content="Real yaad food, right by the Falls. Jerk chicken, oxtail, curry goat and more on Lundy's Lane, Niagara Falls."
+    />
+    <meta property="og:image" content="/images/og-default.jpg" />
+    <meta property="og:url" content="https://www.islanddelights.ca/" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Preconnect for the Google Map embed only; fonts are self-hosted via @fontsource -->
+    <link rel="preconnect" href="https://www.google.com" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+
+    <!--
+      Netlify Identity redirect: when the owner accepts the email invite (the link
+      lands here with a token), send them to the /admin content manager to set a
+      password and log in. Loaded deferred so it never blocks the page.
+    -->
+    <script defer src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+    <script>
+      window.addEventListener('load', function () {
+        if (window.netlifyIdentity) {
+          window.netlifyIdentity.on('init', function (user) {
+            if (!user) {
+              window.netlifyIdentity.on('login', function () {
+                document.location.href = '/admin/'
+              })
+            }
+          })
+        }
+      })
+    </script>
+
+    <!--
+      Netlify Forms detection stubs.
+      Netlify parses these static forms at build time so the React-rendered
+      forms (which POST with a matching form-name) are registered. Do not delete.
+    -->
+    <form name="contact" netlify netlify-honeypot="bot-field" hidden>
+      <input type="text" name="bot-field" />
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <textarea name="message"></textarea>
+    </form>
+  </body>
+</html>

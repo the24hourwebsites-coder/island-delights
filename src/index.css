@@ -1,0 +1,196 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ───────────────────────────────────────────────────────────────────────────
+   Brand tokens as CSS variables (mirror tailwind.config.js) — for raw CSS
+   like the flag-cut gradients and banded rules below.
+─────────────────────────────────────────────────────────────────────────── */
+:root {
+  --green-900: #0e4429;
+  --green-700: #12652e;
+  --green-500: #1e874a;
+  --gold-500: #f2b705;
+  --gold-300: #fbd35b;
+  --scotch-600: #d6472a;
+  --charcoal-950: #141210;
+  --cream-50: #fbf6ec;
+  --cream-100: #f3ead8;
+
+  --header-h: 4.5rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-h);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-cream-50 text-charcoal-950 font-body antialiased;
+    font-synthesis-weight: none;
+  }
+
+  /* Anton is loud — nudge tracking/leading for the display face. */
+  h1,
+  h2,
+  h3 {
+    font-family: 'Anton', Impact, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    line-height: 0.95;
+  }
+
+  /* Visible, on-brand focus ring — never removed, always styled. */
+  :focus-visible {
+    outline: 3px solid var(--gold-500);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--gold-300);
+    color: var(--charcoal-950);
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-container px-[clamp(1rem,5vw,4rem)];
+  }
+
+  /* Confident restaurant-site vertical rhythm. */
+  .section-y {
+    padding-block: clamp(4rem, 10vw, 8rem);
+  }
+
+  .eyebrow {
+    @apply font-body font-bold uppercase tracking-[0.14em] text-[0.8rem];
+  }
+
+  /* ── Signature element ──────────────────────────────────────────────────
+     A thin green→gold banded rule echoing the Jamaican flag's saltire.     */
+  .flag-rule {
+    height: 4px;
+    width: 84px;
+    border-radius: 999px;
+    background: linear-gradient(
+      90deg,
+      var(--green-700) 0%,
+      var(--green-500) 45%,
+      var(--gold-500) 55%,
+      var(--gold-300) 100%
+    );
+  }
+}
+
+@layer utilities {
+  /* ── Signature element: the Jamaican-flag diagonal "cut" ────────────────
+     Applied to dark sections to slice their top/bottom edges on a diagonal,
+     echoing the flag's saltire. Kept subtle so it reads as structure.       */
+  .flag-cut-top {
+    clip-path: polygon(0 0, 100% 3.5vw, 100% 100%, 0 100%);
+  }
+  .flag-cut-bottom {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3.5vw), 0 100%);
+  }
+  .flag-cut-both {
+    clip-path: polygon(0 3.5vw, 100% 0, 100% calc(100% - 3.5vw), 0 100%);
+  }
+
+  /* Warm dark overlay for hero legibility. */
+  .hero-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(14, 68, 41, 0.55) 0%,
+      rgba(20, 18, 16, 0.72) 55%,
+      rgba(20, 18, 16, 0.9) 100%
+    );
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
+
+/* ── Value-prop marquee ──────────────────────────────────────────────────── */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+/* ── Value-prop sliding carousel (slides left → right) ───────────────────── */
+.value-track {
+  display: flex;
+  width: max-content;
+  animation: value-slide 34s linear infinite;
+}
+.value-marquee:hover .value-track,
+.value-marquee:focus-within .value-track {
+  animation-play-state: paused;
+}
+/* Track holds the items twice; -50% = exactly one set, so it loops seamlessly.
+   Going from -50% → 0% moves the content to the RIGHT. */
+@keyframes value-slide {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .value-track {
+    animation: none;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+/* ── Scroll-reveal (JS toggles .is-visible) ──────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── Respect reduced-motion everywhere ──────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

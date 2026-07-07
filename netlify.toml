@@ -1,0 +1,12 @@
+# Netlify build settings for Island Delights (Vite SPA).
+# Primary host is Netlify — do not deploy to Vercel.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# SPA fallback: every route serves index.html so react-router can handle it.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

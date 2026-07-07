@@ -1,0 +1,56 @@
+# Decap CMS configuration — the owner-facing content manager at /admin.
+# Edits are committed to the Git repo, which triggers a Netlify rebuild
+# (~1 minute) so changes go live automatically.
+
+backend:
+  name: git-gateway
+  branch: main # change if your default branch is named differently
+
+# Where any uploaded images would go (used if we add photo editing later).
+media_folder: "public/images"
+public_folder: "/images"
+
+# Friendly editor experience
+locale: "en"
+site_url: https://www.islanddelights.ca
+display_url: https://www.islanddelights.ca
+logo_url: https://www.islanddelights.ca/favicon.svg
+
+collections:
+  - name: "settings"
+    label: "Website Settings"
+    description: "Edit your restaurant details here."
+    files:
+      - name: "hours"
+        label: "🕒 Opening Hours"
+        file: "src/data/hours.json"
+        description: >-
+          Change your opening hours for each day. To mark a day CLOSED, clear
+          the "Opens at" box for that day. Save & Publish to make it live.
+        fields:
+          - label: "Hours are up to date"
+            name: "confirmed"
+            widget: "boolean"
+            default: true
+            hint: "Leave this on. It hides the 'confirm hours' notice on the website."
+          - label: "Days"
+            name: "days"
+            widget: "list"
+            allow_add: false # keep to the 7 weekdays; owner only edits times
+            collapsed: false
+            fields:
+              - { label: "Day", name: "day", widget: "string" }
+              - {
+                  label: "Opens at",
+                  name: "open",
+                  widget: "string",
+                  required: false,
+                  hint: "e.g. 11:00 AM — leave blank if closed that day",
+                }
+              - {
+                  label: "Closes at",
+                  name: "close",
+                  widget: "string",
+                  required: false,
+                  hint: "e.g. 9:00 PM",
+                }
